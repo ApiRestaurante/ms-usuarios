@@ -20,7 +20,7 @@ const typeorm_1 = require("typeorm");
 const usuario_entity_1 = require("./entities/usuario.entity");
 const typeorm_2 = require("@nestjs/typeorm");
 const profile_service_1 = require("../profile/profile.service");
-const rxjs_1 = require("rxjs");
+const rpc_tracing_1 = require("../../observability/rpc-tracing");
 let UsuarioService = class UsuarioService {
     usuarioRepository;
     profileService;
@@ -33,28 +33,38 @@ let UsuarioService = class UsuarioService {
         this.clientesClient = clientesClient;
     }
     async create(createUsuarioDto) {
+        // const { profile, cliente, ...usuario } =  createUsuarioDto
         const { profile, cliente, ...usuario } = createUsuarioDto;
         //---- Iniciaos transaccion
-        return this.dataSource.transaction(async (manager) => {
-            // 2. Insertar el usuario con la referencia al perfil.
-            // const repository = manager.getRepository(Usuario);
-            const usuarioEntity = this.usuarioRepository.create(usuario);
-            if (profile) {
-                const profileDB = await this.profileService.create(profile);
-                usuarioEntity.profile = profileDB;
-                const usuarioBD = await this.usuarioRepository.save(usuarioEntity);
-                profileDB.usuario = usuarioBD;
-            }
-            //obtener el cliente del MS_CLIENTES
-            const nif = usuario.nif;
-            console.log("ms-usuarios", cliente);
-            const clienteDB = await (0, rxjs_1.firstValueFrom)(this.clientesClient.send({ cmd: contracts_1.MS_CLIENTES.PATTERNS.Cliente.CREAR }, cliente));
-            return {
-                msg: "usuario creado  ",
-                status: 400,
-                data: { usuario, profile, clienteDB }
-            };
-        });
+        // return this.dataSource.transaction(async manager => {
+        // 2. Insertar el usuario con la referencia al perfil.
+        // const repository = manager.getRepository(Usuario);
+        const usuarioEntity = this.usuarioRepository.create(usuario);
+        if (profile) {
+            const profileDB = await this.profileService.create(profile);
+            usuarioEntity.profile = profileDB;
+            const usuarioBD = await this.usuarioRepository.save(usuarioEntity);
+            profileDB.usuario = usuarioBD;
+        }
+        //obtener el cliente del MS_CLIENTES
+        const nif = usuario.nif;
+        if (!nif) {
+            throw new microservices_1.RpcException('El NIF es obligatorio');
+        }
+        if (!cliente) {
+            throw new microservices_1.RpcException('El NIF es obligatorio');
+        }
+        const cmd = contracts_1.MS_CLIENTES.PATTERNS.Cliente.CREAR.cmd;
+        const clienteDB = await (0, rpc_tracing_1.enviarRpc)(this.clientesClient, cmd, cliente);
+        // const clienteDB = await firstValueFrom (
+        //   this.clientesClient.send({ cmd:MS_CLIENTES.PATTERNS.Cliente.CREAR},  cliente ) 
+        // )
+        return {
+            msg: "seed. usuario creado  ",
+            status: 400,
+            data: { usuario, profile, clienteDB }
+        };
+        // }) 
     }
     // try{
     //     this.clientesClient.send({ cmd:MS_CLIENTES.Cliente.PATTERNS.OBTENER}, { nif })
@@ -113,6 +123,18 @@ let UsuarioService = class UsuarioService {
             tipoRelacion: relacion?.relationType,
             cascade: chcascade
         };
+    }
+    async deleteAllUsarios() {
+        console.log('borrar usuarios');
+        const query = this.usuarioRepository.createQueryBuilder('usuario');
+        try {
+            return await query
+                .delete()
+                .where({})
+                .execute();
+        }
+        catch (error) {
+        }
     }
 };
 exports.UsuarioService = UsuarioService;

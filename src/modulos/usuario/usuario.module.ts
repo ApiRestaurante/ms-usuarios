@@ -6,6 +6,7 @@ import { MS_CLIENTES } from '@apirestaurante/contracts';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Usuario } from './entities/usuario.entity';
 import { ProfileModule } from '../profile/profile.module';
+import { SeedModule } from '../seed/seed.module';
 
 
 @Module({
@@ -14,7 +15,6 @@ import { ProfileModule } from '../profile/profile.module';
   imports: [
       TypeOrmModule.forFeature([Usuario]), 
       ProfileModule,
-      
       ClientsModule.register([
             {
               name: MS_CLIENTES.NAME,
@@ -25,6 +25,7 @@ import { ProfileModule } from '../profile/profile.module';
                 },
             },
           ]),
-  ]
+  ],
+  exports: [UsuarioService]
 })
 export class UsuarioModule {}

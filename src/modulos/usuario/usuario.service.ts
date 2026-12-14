@@ -1,6 +1,6 @@
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
-import type { IUsuario } from '@apirestaurante/contracts';
-import { ClientProxy } from '@nestjs/microservices';
+import type { CreateClienteDto, ICliente, IUsuario } from '@apirestaurante/contracts';
+import { ClientProxy, RpcException } from '@nestjs/microservices';
 
 import {
   MS_CLIENTES,
@@ -11,6 +11,7 @@ import { Usuario } from './entities/usuario.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { ProfileService } from '../profile/profile.service';
 import { firstValueFrom } from 'rxjs';
+import { enviarRpc } from '../../observability/rpc-tracing';
 @Injectable()
 export class UsuarioService {
   constructor(
@@ -22,11 +23,13 @@ export class UsuarioService {
         private readonly clientesClient: ClientProxy,
   ) {}
   
-  async create(createUsuarioDto: CreateUsuarioDto) {
-    const { profile, cliente, ...usuario } =  createUsuarioDto
+  async create(createUsuarioDto: CreateUsuarioDto):Promise<any> {
+    // const { profile, cliente, ...usuario } =  createUsuarioDto
+        const { profile, cliente, ...usuario } =  createUsuarioDto
+
 
     //---- Iniciaos transaccion
-    return this.dataSource.transaction(async manager => {
+    // return this.dataSource.transaction(async manager => {
       // 2. Insertar el usuario con la referencia al perfil.
       // const repository = manager.getRepository(Usuario);
       const usuarioEntity = this.usuarioRepository.create(usuario)
@@ -37,18 +40,30 @@ export class UsuarioService {
         profileDB.usuario = usuarioBD
       }
        //obtener el cliente del MS_CLIENTES
-      const nif = usuario.nif
-      console.log("ms-usuarios", cliente)
+      const nif = usuario.nif;
+      if (!nif) {
+        throw new RpcException('El NIF es obligatorio');
+      }
+      
+      if (!cliente) {
+        throw new RpcException('El NIF es obligatorio');
+      }
+      const cmd = MS_CLIENTES.PATTERNS.Cliente.CREAR.cmd;
+      const clienteDB = await enviarRpc<CreateClienteDto, unknown>(
+                                this.clientesClient,
+                                cmd,
+                                cliente,
+      );
 
-      const clienteDB = await firstValueFrom (
-        this.clientesClient.send({ cmd:MS_CLIENTES.PATTERNS.Cliente.CREAR},  cliente ) 
-      )
+      // const clienteDB = await firstValueFrom (
+      //   this.clientesClient.send({ cmd:MS_CLIENTES.PATTERNS.Cliente.CREAR},  cliente ) 
+      // )
       return {
-          msg: "usuario creado  ",
+          msg: "seed. usuario creado  ",
           status: 400,
           data: { usuario, profile, clienteDB }
         }
-      })
+      // }) 
   }
 
     
@@ -127,4 +142,20 @@ export class UsuarioService {
         cascade: chcascade
       }
     }
+
+    
+    async deleteAllUsarios(){
+        console.log('borrar usuarios')
+        const query = this.usuarioRepository.createQueryBuilder('usuario');
+        try {
+            return await query
+                .delete()
+                .where({})
+                .execute()
+        }catch(error){
+
+        }
+    }
+
+    
 }

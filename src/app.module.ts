@@ -7,6 +7,7 @@ import {
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsuarioModule } from './modulos/usuario/usuario.module';
 import { ProfileModule } from './modulos/profile/profile.module';
+import { SeedModule } from './modulos/seed/seed.module';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -26,6 +27,7 @@ import { ProfileModule } from './modulos/profile/profile.module';
     //Modulos internos de este MS
     UsuarioModule,
     ProfileModule,
+    SeedModule,
    //RolModule
    
     //Se registra la conexión con el MS_CLIENTES y otros MS externos

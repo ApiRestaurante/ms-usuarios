@@ -35,7 +35,8 @@ exports.UsuarioModule = UsuarioModule = __decorate([
                     },
                 },
             ]),
-        ]
+        ],
+        exports: [usuario_service_1.UsuarioService]
     })
 ], UsuarioModule);
 //# sourceMappingURL=usuario.module.js.map

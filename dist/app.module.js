@@ -13,6 +13,7 @@ const contracts_1 = require("@apirestaurante/contracts");
 const typeorm_1 = require("@nestjs/typeorm");
 const usuario_module_1 = require("./modulos/usuario/usuario.module");
 const profile_module_1 = require("./modulos/profile/profile.module");
+const seed_module_1 = require("./modulos/seed/seed.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -36,6 +37,7 @@ exports.AppModule = AppModule = __decorate([
             //Modulos internos de este MS
             usuario_module_1.UsuarioModule,
             profile_module_1.ProfileModule,
+            seed_module_1.SeedModule,
             //RolModule
             //Se registra la conexión con el MS_CLIENTES y otros MS externos
             // ClientsModule.register([

@@ -1,0 +1,271 @@
+{
+    "Usuarios": [
+        {
+            "nif": "12345678Z",
+            "username": "ana_garcia",
+            "email": "ana@example.com",
+            "password": "Demo2026!01",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000001",
+                "birthDate": "1994-03-12",
+                "avatarUrl": "https://i.pravatar.cc/150?img=1",
+                "bio": "Responsable de atención al cliente."
+            }
+        },
+        {
+            "nif": "12345679S",
+            "username": "pablo_lopez",
+            "email": "pablo@example.com",
+            "password": "Demo2026!02",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000002",
+                "birthDate": "1988-07-25",
+                "avatarUrl": "https://i.pravatar.cc/150?img=2",
+                "bio": "Encargado de gestionar las reservas."
+            }
+        },
+        {
+            "nif": "12345680Q",
+            "username": "maria_martinez",
+            "email": "maria@example.com",
+            "password": "Demo2026!03",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000003",
+                "birthDate": "1996-11-08",
+                "avatarUrl": "https://i.pravatar.cc/150?img=3",
+                "bio": "Administrativa del restaurante."
+            }
+        },
+        {
+            "nif": "12345681V",
+            "username": "javier_sanchez",
+            "email": "javier@example.com",
+            "password": "Demo2026!04",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000004",
+                "birthDate": "1985-02-17",
+                "avatarUrl": "https://i.pravatar.cc/150?img=4",
+                "bio": "Responsable de compras y proveedores."
+            }
+        },
+        {
+            "nif": "12345682H",
+            "username": "laura_perez",
+            "email": "laura@example.com",
+            "password": "Demo2026!05",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000005",
+                "birthDate": "1998-05-30",
+                "avatarUrl": "https://i.pravatar.cc/150?img=5",
+                "bio": "Encargada de pedidos a domicilio."
+            }
+        },
+        {
+            "nif": "12345683L",
+            "username": "david_gomez",
+            "email": "david@example.com",
+            "password": "Demo2026!06",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000006",
+                "birthDate": "1991-09-14",
+                "avatarUrl": "https://i.pravatar.cc/150?img=6",
+                "bio": "Supervisor del equipo de sala."
+            }
+        },
+        {
+            "nif": "12345684C",
+            "username": "lucia_fernandez",
+            "email": "lucia@example.com",
+            "password": "Demo2026!07",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000007",
+                "birthDate": "1997-01-22",
+                "avatarUrl": "https://i.pravatar.cc/150?img=7",
+                "bio": "Responsable de comunicación y redes sociales."
+            }
+        },
+        {
+            "nif": "12345685K",
+            "username": "sergio_ruiz",
+            "email": "sergio@example.com",
+            "password": "Demo2026!08",
+            "isActive": false,
+            "profile": {
+                "telefono": "600000008",
+                "birthDate": "1989-12-03",
+                "avatarUrl": "https://i.pravatar.cc/150?img=8",
+                "bio": "Empleado de temporada."
+            }
+        },
+        {
+            "nif": "12345686E",
+            "username": "carmen_diaz",
+            "email": "carmen@example.com",
+            "password": "Demo2026!09",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000009",
+                "birthDate": "1983-06-19",
+                "avatarUrl": "https://i.pravatar.cc/150?img=9",
+                "bio": "Directora del restaurante."
+            }
+        },
+        {
+            "nif": "12345687T",
+            "username": "alberto_moreno",
+            "email": "alberto@example.com",
+            "password": "Demo2026!10",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000010",
+                "birthDate": "1990-04-11",
+                "avatarUrl": "https://i.pravatar.cc/150?img=10",
+                "bio": "Responsable del inventario."
+            }
+        },
+        {
+            "nif": "12345688R",
+            "username": "elena_jimenez",
+            "email": "elena@example.com",
+            "password": "Demo2026!11",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000011",
+                "birthDate": "1995-08-27",
+                "avatarUrl": "https://i.pravatar.cc/150?img=11",
+                "bio": "Encargada de facturación."
+            }
+        },
+        {
+            "nif": "12345689W",
+            "username": "miguel_romero",
+            "email": "miguel@example.com",
+            "password": "Demo2026!12",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000012",
+                "birthDate": "1987-10-06",
+                "avatarUrl": "https://i.pravatar.cc/150?img=12",
+                "bio": "Jefe de cocina."
+            }
+        },
+        {
+            "nif": "12345690A",
+            "username": "sara_alonso",
+            "email": "sara@example.com",
+            "password": "Demo2026!13",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000013",
+                "birthDate": "2000-02-29",
+                "avatarUrl": "https://i.pravatar.cc/150?img=13",
+                "bio": "Ayudante de cocina."
+            }
+        },
+        {
+            "nif": "12345691G",
+            "username": "daniel_torres",
+            "email": "daniel@example.com",
+            "password": "Demo2026!14",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000014",
+                "birthDate": "1993-07-16",
+                "avatarUrl": "https://i.pravatar.cc/150?img=14",
+                "bio": "Responsable de mantenimiento."
+            }
+        },
+        {
+            "nif": "12345692M",
+            "username": "paula_navarro",
+            "email": "paula@example.com",
+            "password": "Demo2026!15",
+            "isActive": false,
+            "profile": {
+                "telefono": "600000015",
+                "birthDate": "1999-09-04",
+                "avatarUrl": "https://i.pravatar.cc/150?img=15",
+                "bio": "Camarera de temporada."
+            }
+        },
+        {
+            "nif": "12345693Y",
+            "username": "adrian_vazquez",
+            "email": "adrian@example.com",
+            "password": "Demo2026!16",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000016",
+                "birthDate": "1992-12-21",
+                "avatarUrl": "https://i.pravatar.cc/150?img=16",
+                "bio": "Gestor de la tienda en línea."
+            }
+        },
+        {
+            "nif": "12345694F",
+            "username": "nuria_ramos",
+            "email": "nuria@example.com",
+            "password": "Demo2026!17",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000017",
+                "birthDate": "1986-05-09",
+                "avatarUrl": "https://i.pravatar.cc/150?img=17",
+                "bio": "Responsable de recursos humanos."
+            }
+        },
+        {
+            "nif": "12345695P",
+            "username": "jorge_gil",
+            "email": "jorge@example.com",
+            "password": "Demo2026!18",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000018",
+                "birthDate": "1994-11-13",
+                "avatarUrl": "https://i.pravatar.cc/150?img=18",
+                "bio": "Técnico de soporte informático."
+            }
+        },
+        {
+            "nif": "12345696D",
+            "username": "alba_serrano",
+            "email": "alba@example.com",
+            "password": "Demo2026!19",
+            "isActive": true,
+            "profile": {
+                "telefono": "600000019",
+                "birthDate": "2001-03-24",
+                "avatarUrl": "https://i.pravatar.cc/150?img=19",
+                "bio": "Recepcionista del restaurante."
+            }
+        },
+        {
+            "nif": "12345697X",
+            "username": "ruben_molina",
+            "email": "ruben@example.com",
+            "password": "Demo2026!20",
+            "isActive": false,
+            "profile": {
+                "telefono": "600000020",
+                "birthDate": "1990-08-02",
+                "avatarUrl": "https://i.pravatar.cc/150?img=20",
+                "bio": "Repartidor de temporada."
+            }
+        }
+    ],
+    "Roles": [
+        {
+            "id": 1,
+            "name": "admin",
+            "desc": "Administrador con ten"
+        }
+    ]
+}
